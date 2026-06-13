@@ -4,3 +4,4 @@
 - [LeWorldModel Comprehensive](leworldmodel-comprehensive.md) — full understanding: architecture, loss, SIGReg, training dynamics, paper findings
 - [User Learning Preference](user-learning-preference.md) — prefers line-by-line guided coding with theory explanations
 - [Git Config](git-config.md) — GitHub remote, SSH auth, user identity, proxy settings
+- [Memory Sync Policy](memory-sync-policy.md) — every memory update must sync to git repo and push
