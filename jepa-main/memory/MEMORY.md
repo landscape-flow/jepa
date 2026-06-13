@@ -1,0 +1,6 @@
+- [JEPA Project Overview](jepa-project-overview.md) — minimal single-file PyTorch reimplementations of JEPA-family methods
+- [User wants context persistence](user-wants-context-persistence.md) — save important context to memory to survive session closes
+- [LeWM Sub-project](lewm-subproject.md) — dedicated lewm-jepa/ workspace for reproducing LeWorldModel
+- [LeWorldModel Comprehensive](leworldmodel-comprehensive.md) — full understanding: architecture, loss, SIGReg, training dynamics, paper findings
+- [User Learning Preference](user-learning-preference.md) — prefers line-by-line guided coding with theory explanations
+- [Git Config](git-config.md) — GitHub remote, SSH auth, user identity, proxy settings
