@@ -1,15 +1,16 @@
 ---
 name: jepa-project-overview
-description: What the jepa project is — minimal single-file PyTorch reimplementations of JEPA-family self-supervised learning methods
+description: "JEPA project structure — all algorithms, sub-projects, and file layout"
 metadata: 
   node_type: memory
   type: project
   originSessionId: 47e85be3-08a5-48d1-bedb-9345ad0f6bb7
 ---
 
-The project at `/home/flow/code/jepa/jepa-main/` is a collection of minimal, single-file PyTorch reimplementations of the JEPA (Joint Embedding Predictive Architecture) family, authored by Keon Kim (github.com/keon/jepa).
+# JEPA 项目总览
 
-Each algorithm file is standalone (only depends on torch and torchvision) with a paired `<algo>_extras.py` for visualization and a `<algo>_tutorial.md`:
+## 原项目 (keon/jepa)
+Minimal single-file PyTorch reimplementations of the JEPA family:
 
 | File | Method | Dataset | LOC |
 |---|---|---|---|
@@ -20,8 +21,24 @@ Each algorithm file is standalone (only depends on torch and torchvision) with a
 | `cjepa.py` | C-JEPA | 3-digit bouncing video | 162 |
 | `leworldmodel.py` | LeWorldModel | synthetic moving digit | 223 |
 
-Requirements: Python >= 3.10, torch==2.11.0, torchvision==0.26.0, matplotlib==3.10.9, scikit-learn==1.8.0, numpy==2.4.4, pillow==12.2.0.
+Requirements: Python >= 3.10, torch==2.11.0, torchvision==0.26.0
 
-Runs on CUDA, MPS, or CPU. Datasets auto-download to `./data/`.
+## 子项目
 
-See [[user-wants-context-persistence]] for user preferences.
+### lewm-jepa/
+逐步从零复现 LeWorldModel 的 toy 版本（纯 PyTorch，无 Lightning/Hydra）。
+- `lewm.py` — 完整复现，750 行，6 sections
+
+### lewm-lightning/
+使用 Lightning + Hydra 框架，基于官方 `lucas-maes/le-wm` 架构的 PushT 实验。
+
+### le-wm-main/
+官方源码 (unzipped from `le-wm-main.zip`).
+
+## 依赖安装备忘
+Tsinghua mirror 可通过代理问题:
+```bash
+uv pip install <pkg> -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple --trusted-host mirrors.tuna.tsinghua.edu.cn
+```
+
+See also: [[leworldmodel-comprehensive]], [[lewm-architecture-ideas]]
